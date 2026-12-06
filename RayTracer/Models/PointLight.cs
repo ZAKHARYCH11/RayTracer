@@ -52,6 +52,11 @@ namespace RayTracer.Models
             return Intensity * Math.Max(0, 1.0f - distanceRatio * distanceRatio); ;
         }
 
+        public override Matrix4? GetGizmoMatrix()
+        {
+            return Matrix4.CreateScale(_range) * Matrix4.CreateTranslation(_position);
+        }
+
         public override Light Clone()
         {
             return new PointLight(Name, Color, Intensity, _position, _range);

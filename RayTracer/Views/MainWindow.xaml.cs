@@ -1,14 +1,16 @@
-﻿using OpenTK.Mathematics;
-using OpenTK.Wpf;
-using RayTracer.Models;
-using System;
+﻿using System;
 using System.Globalization;
 using System.Windows;
+using OpenTK.Mathematics;
+using OpenTK.Wpf;
+using RayTracer.Models;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 using Point = System.Windows.Point;
 
 namespace RayTracer.Views
 {
+    public enum ViewMode { Wireframe, Solid, Lightmap }
+
     /// <summary>
     /// Основное окно приложения
     /// </summary>
@@ -52,6 +54,9 @@ namespace RayTracer.Views
         public event Action? SaveSceneAsRequested;
         public event Func<bool>? ClosingRequested;
 
+        // private int _frames;
+        // private double _fpsAccum;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -61,8 +66,9 @@ namespace RayTracer.Views
 
             var settings = new GLWpfControlSettings
             {
-                MajorVersion = 2,
-                MinorVersion = 1,
+                MajorVersion = 3,
+                MinorVersion = 3,
+                GraphicsProfile = OpenTK.Windowing.Common.ContextProfile.Core,
                 RenderContinuously = true
             };
             OpenGlControl.Start(settings);
@@ -164,7 +170,7 @@ namespace RayTracer.Views
             if (!isRendering)
             {
                 _renderer.ClearTextureCache();
-                RadioSolid.IsChecked = true;
+                RadioLightmap.IsChecked = true;
                 _inspector.ShowLightmapPreview(SceneObjectsList.SelectedItem);
             }
         }
@@ -271,9 +277,23 @@ namespace RayTracer.Views
         {
             if (_isOpenGlPaused || _scene == null) return;
 
-            bool isSolid = RadioSolid.IsChecked == true;
+            ViewMode mode = RadioLightmap.IsChecked == true ? ViewMode.Lightmap
+                : RadioSolid.IsChecked == true ? ViewMode.Solid
+                : ViewMode.Wireframe;
             bool isGrid = CheckGrid.IsChecked == true;
-            _renderer.Render(_scene, OpenGlControl.ActualWidth, OpenGlControl.ActualHeight, isSolid, isGrid);
+            _renderer.Render(_scene, OpenGlControl.ActualWidth, OpenGlControl.ActualHeight, mode, isGrid);
+
+            // Счетчик FPS
+            /*
+            _frames++;
+            _fpsAccum += delta.TotalSeconds;
+            if (_fpsAccum >= 1.0)
+            {
+                FPS.Text = $"{_renderer.GpuInfo} | FPS: {_frames / _fpsAccum:F0}";
+                _frames = 0;
+                _fpsAccum = 0;
+            }
+            */
 
             // Упарвление камерой
             if (_isRmbDown)

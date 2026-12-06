@@ -87,5 +87,10 @@ namespace RayTracer.Models
             position = Center + normal * _radius;
             return true;
         }
+
+        public override Matrix4 GetModelMatrix()
+        {
+            return Matrix4.CreateScale(_radius) * Matrix4.CreateTranslation(Center);
+        }
     }
 }

@@ -68,6 +68,12 @@ namespace RayTracer.Models
         /// <returns>Копия источника света</returns>
         public abstract Light Clone();
 
+        /// <summary>
+        /// Вычисление матрицы преобразования для отображения источника света
+        /// </summary>
+        /// <returns>Матрица преобразования или null если размеров нет</returns>
+        public virtual Matrix4? GetGizmoMatrix() => null;
+
         public override string ToString()
         {
             return _name;

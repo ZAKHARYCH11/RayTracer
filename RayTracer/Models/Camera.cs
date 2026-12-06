@@ -103,11 +103,11 @@ namespace RayTracer.Models
         {
             _name = name;
             _position = position;
-            _direction = direction.LengthSquared > 0 ? direction.Normalized() : new Vector3(0, 0, -1);
-            _up = up.LengthSquared > 0 ? up.Normalized() : new Vector3(0, 1, 0);
-            _fovDegrees = fovDegrees > 0 ? fovDegrees : 75f;
-            _speed = speed > 0 ? speed : 2.0f;
-            _sensitivity = sensitivity > 0 ? sensitivity : 0.005f;
+            _direction = direction;
+            _up = up;
+            _fovDegrees = fovDegrees;
+            _speed = speed;
+            _sensitivity = sensitivity;
         }
 
         /// <summary>

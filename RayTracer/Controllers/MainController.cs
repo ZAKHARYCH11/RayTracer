@@ -70,7 +70,7 @@ namespace RayTracer.Controllers
         private void InitializeStartScene()
         {
             _scene.Skybox = new Skybox(new Vector3(0.49f, 0.75f, 1.0f), new Vector3(0.2f, 0.2f, 0.2f));
-            _scene.MainCamera = new Camera("Камера", new Vector3(0, 0, 1.5f), new Vector3(0, 0, -1), new Vector3(0, 1, 0), 75f, 2.0f, 0.005f);
+            _scene.MainCamera = new Camera("Камера", new Vector3(0, 1.0f, 1.5f), new Vector3(0, -0.3f, -1), new Vector3(0, 1, 0), 75f, 2.0f, 0.003f);
 
             var floorMaterial = new Material(new Vector3(0.5f, 0.5f, 0.5f), 0.1f);
             _scene.Objects.Add(new Cube("Пол", new Vector3(0, -5.5f, 0), 10f, floorMaterial, 4096));

@@ -127,6 +127,12 @@ namespace RayTracer.Models
         public abstract bool TryGetSurfaceData(float u, float v, out Vector3 posiotion, out Vector3 normal);
 
         /// <summary>
+        /// Вычисление матрицы преобразования объекта
+        /// </summary>
+        /// <returns>Матрица преобразования</returns>
+        public abstract Matrix4 GetModelMatrix();
+
+        /// <summary>
         /// Вычисление матрицы вращения из локальных координат объекта в мировые
         /// </summary>
         /// <returns>Матрица вращения</returns>

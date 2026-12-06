@@ -90,6 +90,23 @@ namespace RayTracer.Models
             return Intensity * distAttenuation * spotAttenuation;
         }
 
+        public override Matrix4? GetGizmoMatrix()
+        {
+            float angle = MathHelper.DegreesToRadians(Math.Clamp(_cutOffAngle, 1f, 89f));
+            float length = _range;
+            float radius = _range * MathF.Tan(angle);
+
+            Vector3 helper = MathF.Abs(_direction.Y) > 0.99f ? Vector3.UnitX : Vector3.UnitY;
+            Vector3 right = Vector3.Cross(helper, _direction).Normalized();
+            Vector3 up = Vector3.Cross(_direction, right);
+
+            return new Matrix4(
+                new Vector4(right * radius, 0f),
+                new Vector4(up * radius, 0f),
+                new Vector4(_direction * length, 0f),
+                new Vector4(_position, 1f));
+        }
+
         public override Light Clone()
         {
             return new SpotLight(Name, Color, Intensity, _position, _direction, _cutOffAngle, _range);

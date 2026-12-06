@@ -33,6 +33,11 @@
             <StatusBarItem>
                 <TextBlock x:Name="StatusText" Text="Готов к работе"/>
             </StatusBarItem>
+            <!--
+            <StatusBarItem HorizontalAlignment="Center">
+                <TextBlock x:Name="FPS" Text="FPS" Margin="0,0,10,0"/>
+            </StatusBarItem>
+            -->
             <StatusBarItem HorizontalAlignment="Right">
                 <TextBlock x:Name="RenderTimeText" Text="Время рендеринга: 0.0 с" Margin="0,0,10,0"/>
             </StatusBarItem>
@@ -139,7 +144,7 @@
                             <TextBlock x:Name="TxtObjType" Text="Тип объекта: " Margin="0,0,0,15"/>
 
                             <StackPanel x:Name="PanelCoordinates" Visibility="Collapsed" Margin="0,0,0,15">
-                                <TextBlock Text="Координаты"/>
+                                <TextBlock Text="Координаты" ToolTip="Задает мировые координаты объекта в 3D пространстве"/>
                                 <Grid Margin="0,5,0,0">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
@@ -159,7 +164,7 @@
                             </StackPanel>
 
                             <StackPanel x:Name="PanelDirection" Visibility="Collapsed" Margin="0,0,0,15">
-                                <TextBlock Text="Поворот"/>
+                                <TextBlock Text="Поворот" ToolTip="Задает углы поворота в градусах по разным осям"/>
                                 <UniformGrid x:Name="GridRotation" Columns="3" Margin="0,5,0,0">
                                     <Grid Margin="0,0,5,0">
                                         <Grid.ColumnDefinitions>
@@ -189,24 +194,24 @@
                             </StackPanel>
 
                             <StackPanel x:Name="PanelSpotAngle" Visibility="Collapsed" Margin="0,0,0,15">
-                                <TextBlock x:Name="LblSpotAngle" Text="Угол конуса света" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="LblSpotAngle" Text="Угол конуса света" HorizontalAlignment="Left" ToolTip="Задает угол в градусах между высотой и боковой поверхностью конуса света"/>
                                 <TextBox x:Name="SpotAngle" Text="30" TextChanged="Properties_Changed"/>
                             </StackPanel>
 
                             <StackPanel x:Name="PanelSphere" Visibility="Collapsed" Margin="0,0,0,15">
-                                <TextBlock x:Name="LblRadius" Text="Радиус сферы" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="LblRadius" Text="Радиус сферы" HorizontalAlignment="Left" ToolTip="Задает радиус сферы"/>
                                 <TextBox x:Name="Radius" Text="0.5" TextChanged="Properties_Changed"/>
                             </StackPanel>
 
                             <StackPanel x:Name="PanelCube" Visibility="Collapsed" Margin="0,0,0,15">
-                                <TextBlock x:Name="LblSide" Text="Сторона куба" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="LblSide" Text="Сторона куба" HorizontalAlignment="Left" ToolTip="Задает длину стороны куба"/>
                                 <TextBox x:Name="Side" Text="1.0" TextChanged="Properties_Changed"/>
                             </StackPanel>
 
                             <StackPanel x:Name="PanelCylinder" Visibility="Collapsed" Margin="0,0,0,15">
-                                <TextBlock x:Name="LblCylRadius" Text="Радиус основания" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="LblCylRadius" Text="Радиус основания" HorizontalAlignment="Left" ToolTip="Задает радиус основания цилиндра"/>
                                 <TextBox x:Name="CylRadius" Text="0.5" Margin="0,0,0,5" TextChanged="Properties_Changed"/>
-                                <TextBlock x:Name="LblHeight" Text="Высота цилиндра" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="LblHeight" Text="Высота цилиндра" HorizontalAlignment="Left" ToolTip="Задает высоту цилиндра"/>
                                 <TextBox x:Name="Height" Text="1.0" TextChanged="Properties_Changed"/>
                             </StackPanel>
 
@@ -216,10 +221,10 @@
                             </StackPanel>
 
                             <StackPanel x:Name="PanelMaterial" Visibility="Collapsed">
-                                <TextBlock x:Name="LblObjResolution" Text="Разрешение световой карты" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="LblObjResolution" Text="Разрешение световой карты" HorizontalAlignment="Left" ToolTip="Задает длину стороны квадратной световой карты"/>
                                 <TextBox x:Name="ObjResolution" Text="256" Margin="0,5,0,15" TextChanged="Properties_Changed"/>
 
-                                <TextBlock x:Name="LblReflectivity" Text="Зеркальность" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="LblReflectivity" Text="Зеркальность" HorizontalAlignment="Left" ToolTip="Задает долю падающего света, который будет отражен"/>
                                 <Grid Margin="0,5,0,15">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
@@ -231,7 +236,7 @@
                             </StackPanel>
 
                             <StackPanel x:Name="PanelLight" Visibility="Collapsed">
-                                <TextBlock x:Name="LblLightIntensity" Text="Интенсивность света" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="LblLightIntensity" Text="Интенсивность света" HorizontalAlignment="Left" ToolTip="Задает инетнсивность света"/>
                                 <Grid Margin="0,5,0,15">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
@@ -243,7 +248,7 @@
                             </StackPanel>
 
                             <StackPanel x:Name="PanelLightRange" Visibility="Collapsed" Margin="0,0,0,15">
-                                <TextBlock x:Name="LblLightRange" Text="Дальность освещения" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="LblLightRange" Text="Дальность освещения" HorizontalAlignment="Left" ToolTip="Задает дальность, на которую распространяется свет от источника"/>
                                 <TextBox x:Name="LightRange" Text="10.0" TextChanged="Properties_Changed"/>
                             </StackPanel>
 
@@ -264,7 +269,8 @@
                             <TextBlock Text="Режим предпросмотра"/>
                             <StackPanel Orientation="Horizontal" Margin="0,5,0,15">
                                 <RadioButton x:Name="RadioWireframe" Content="Каркас" IsChecked="True" Foreground="{StaticResource TextColor}" Margin="0,0,10,0" ToolTip="Отображение объектов линиями"/>
-                                <RadioButton x:Name="RadioSolid" Content="Световые карты" Foreground="{StaticResource TextColor}" ToolTip="Отображение объектов с наложенными световыми картами"/>
+                                <RadioButton x:Name="RadioSolid" Content="Сплошной" Foreground="{StaticResource TextColor}" Margin="0,0,10,0" ToolTip="Отображение объектов сплошным цветом"/>
+                                <RadioButton x:Name="RadioLightmap" Content="Световые карты" Foreground="{StaticResource TextColor}" ToolTip="Отображение объектов с наложенными световыми картами"/>
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,15">

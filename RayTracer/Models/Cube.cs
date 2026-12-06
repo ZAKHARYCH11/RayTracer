@@ -146,6 +146,11 @@ namespace RayTracer.Models
             return clone;
         }
 
+        public override Matrix4 GetModelMatrix()
+        {
+            return Matrix4.CreateScale(_side) * GetRotationMatrix() * Matrix4.CreateTranslation(Center);
+        }
+
         /// <summary>
         /// Обмен значениями двух переменных
         /// </summary>

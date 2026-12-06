@@ -198,5 +198,10 @@ namespace RayTracer.Models
             clone.Rotation = Rotation;
             return clone;
         }
+
+        public override Matrix4 GetModelMatrix()
+        {
+            return Matrix4.CreateScale(_radius, _height, _radius) * GetRotationMatrix() * Matrix4.CreateTranslation(Center);
+        }
     }
 }
