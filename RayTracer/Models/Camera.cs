@@ -83,12 +83,6 @@ namespace RayTracer.Models
         // Вектора ориентации камеры
         private Vector3 _forward;
         private Vector3 _right;
-        private Vector3 _localUp;
-
-        // Вектора для маппинга экрана в 3D пространство
-        private Vector3 _horizontal;
-        private Vector3 _vertical;
-        private Vector3 _lowerLeftCorner;
 
         /// <summary>
         /// Конструктор камеры
@@ -108,26 +102,6 @@ namespace RayTracer.Models
             _fovDegrees = fovDegrees;
             _speed = speed;
             _sensitivity = sensitivity;
-        }
-
-        /// <summary>
-        /// Расчет векторов камеры
-        /// </summary>
-        /// <param name="aspectRatio">Соотношение сторон</param>
-        public void CalculateVectors(float aspectRatio)
-        {
-            float theta = MathHelper.DegreesToRadians(_fovDegrees);
-            float h = (float)Math.Tan(theta / 2.0f);
-            float viewportHeight = 2.0f * h;
-            float viewportWidth = aspectRatio * viewportHeight;
-
-            _forward = -_direction;
-            _right = Vector3.Cross(_up, _forward).Normalized();
-            _localUp = Vector3.Cross(_forward, _right);
-
-            _horizontal = viewportWidth * _right;
-            _vertical = viewportHeight * _localUp;
-            _lowerLeftCorner = _position - _horizontal / 2.0f - _vertical / 2.0f - _forward;
         }
 
         /// <summary>

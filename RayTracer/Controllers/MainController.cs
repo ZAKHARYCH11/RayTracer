@@ -91,7 +91,7 @@ namespace RayTracer.Controllers
                 : System.IO.Path.GetFileName(_currentFilePath);
 
             string dirtyMark = _isDirty ? "*" : "";
-            _view.SetWindowTitle($"Трассировщик лучей — {fileName}{dirtyMark}");
+            _view.SetWindowTitle($"Трассировщик лучей - {fileName}{dirtyMark}");
         }
 
         /// <summary>
@@ -383,7 +383,6 @@ namespace RayTracer.Controllers
             _view.SetRenderState(true);
             _view.SetStatusText("Запекание световых карт... Пожалуйста, подождите.");
 
-            _scene.MainCamera.CalculateVectors(1.0f);
             Stopwatch sw = Stopwatch.StartNew();
             Vector3 bakeCameraPos = _scene.MainCamera.Position;
 

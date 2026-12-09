@@ -98,12 +98,6 @@ namespace RayTracer.Views
             GL.VertexAttribPointer(index, elementsPerVertex, (VertexAttribPointerType)type, false, stride, offset);
         }
 
-        public void Draw(int start, int count)
-        {
-            Activate();
-            GL.DrawArrays(PrimitiveType.Triangles, start, count);
-        }
-
         /// <summary>
         /// Отрисовка элементов массива
         /// </summary>
@@ -114,12 +108,6 @@ namespace RayTracer.Views
         {
             Activate();
             GL.DrawElements(PrimitiveType.Triangles, count, (DrawElementsType)type, start);
-        }
-
-        public void DisableAttribAll()
-        {
-            foreach (int attrib in _attribsList)
-                GL.DisableVertexAttribArray(attrib);
         }
 
         /// <summary>

@@ -279,7 +279,7 @@
                             </StackPanel>
 
                             <TextBlock Text="Глубина трассировки"/>
-                            <Grid Margin="0,0,0,15" Height="28" ToolTip="Максимальное число переотражений луча">
+                            <Grid Margin="0,0,0,15" Height="28" ToolTip="Число отражений луча">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="40"/>

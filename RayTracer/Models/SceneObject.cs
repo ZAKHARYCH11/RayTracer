@@ -43,7 +43,7 @@ namespace RayTracer.Models
         }
 
         /// <summary>
-        /// Вектор направления
+        /// Углы поворота по трем осям
         /// </summary>
         public Vector3 Rotation
         {

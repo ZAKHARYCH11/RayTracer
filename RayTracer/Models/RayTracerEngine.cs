@@ -21,7 +21,7 @@ namespace RayTracer.Models
         private Vector3 TraceRay(Ray ray, Scene scene, int maxDepth, int currentDepth)
         {
             // Превышена максимальная глубина трассировки
-            if (currentDepth >= maxDepth)
+            if (currentDepth > maxDepth)
                 return Vector3.Zero;
 
             // Есть пересечение
@@ -125,7 +125,7 @@ namespace RayTracer.Models
         private Vector3 CalculateBakeColor(Scene scene, SceneObject targetObj, Vector3 point, Vector3 normal, int maxDepth, int currentDepth, Vector3 cameraPosition)
         {
             // Превышена максимальная глубина трассирвки
-            if (currentDepth >= maxDepth)
+            if (currentDepth > maxDepth)
                 return Vector3.Zero;
 
             // Базовый цвет
